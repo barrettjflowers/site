@@ -34,7 +34,7 @@ Digital garden content in `docs/vault/`. Two kinds of files:
 
 `firehose.md` is an IndieWeb-style firehose: every post newest-first, marked up as `h-feed`/`h-entry`. Liquid lists every page with a front-matter `date` at build time; client JS fetches `feed.json`, appends its items, then re-sorts all entries by `<time datetime>`. Give a new page a `date` and it shows up automatically. Locally (no Jekyll) only the feed items render.
 
-The resume lives on its own site, `https://resume.barrettjflowers.dev`; vault links point there directly, and `vault/resume.html` is only a redirect for old links.
+The resume lives on its own site, `https://cv.barrettjflowers.dev`; vault links point there directly, and `vault/resume.html` is only a redirect for old links.
 
 Navigation conventions: vault links use extension-less URLs for `.md` pages and literal `.html` for the raw HTML pages. When adding a vault entry, update: the vault `<section>` in `index.html`, the graph nodes/links, and (since each page duplicates the search script) the hardcoded `vaultLinks` array in `_layouts/default.html` (and in standalone HTML pages and the homepage search).
 
