@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="belafonte">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>barrettjflowers</title>
   <link rel="stylesheet" href="style/style.css">
+  <script src="style/theme.js"></script>
   <script type="module" src="https://esm.sh/glyphcss/elements"></script>
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
@@ -17,12 +18,8 @@
     <input type="search" placeholder="search" class="search" id="search-input">
     <span class="search-shortcut" id="search-shortcut"></span>
   </div>
-  <p class="date"><svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Updated Wed, 9 Dec 2026 · 2 min read</p>
-  <svg class="theme-toggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <circle cx="12" cy="12" r="5" class="sun"></circle>
-    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" class="sun"></path>
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" class="moon"></path>
-  </svg>
+  <p class="date"><svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Updated Thu, 24 Dec 2026 · 2 min read</p>
+  <div class="theme-picker"></div>
   <div class="music-player">
     <span class="music-now"><span class="music-icon" aria-hidden="true">&#9835;&#xFE0E;</span> <span id="music-title">The River — Andrew Prahlow</span></span>
     <div class="music-controls">
@@ -41,7 +38,7 @@
         <section class="vault">
           <h2>vault</h2>
           <p><a href="./vault/verbose">verbose.md</a></p>
-          <p><a href="https://cv.barrettjflowers.dev">curriculum-vitae.html</a></p>
+          <p><a href="https://cv.barrettjflowers.dev">cv.html</a></p>
           <p><a href="./vault/bibliotheque">bibliotheque.md</a></p>
           <p><a href="./vault/filmography">filmography.md</a></p>
           <p><a href="./vault/firehose">firehose.md</a></p>
@@ -97,7 +94,7 @@
           <script>
             (() => {
               const g = document.createElement('script');
-              const theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+              const theme = document.documentElement.dataset.theme;
               Object.entries({
                 src: 'https://giscus.app/client.js',
                 'data-repo': 'barrettjflowers/site',
@@ -233,12 +230,14 @@
       { id: "firehose.md", type: "file", url: "./vault/firehose" },
       { id: "jw-to-markdown.md", type: "file", url: "./vault/jw-to-markdown" },
       { id: "photography.html", type: "file", url: "./vault/photography.html" },
-      { id: "curriculum-vitae.html", type: "file", url: "https://cv.barrettjflowers.dev" },
+      { id: "cv.html", type: "file", url: "https://cv.barrettjflowers.dev" },
       { id: "verbose.md", type: "file", url: "./vault/verbose" },
       { id: "style", type: "folder" },
       { id: "style.css", type: "file", url: "./style/style.css" },
-      { id: "giscus-dark.css", type: "file", url: "./style/giscus-dark.css" },
-      { id: "giscus-light.css", type: "file", url: "./style/giscus-light.css" },
+      { id: "theme.js", type: "file", url: "./style/theme.js" },
+      { id: "giscus-belafonte.css", type: "file", url: "./style/giscus-belafonte.css" },
+      { id: "giscus-sad-ocean.css", type: "file", url: "./style/giscus-sad-ocean.css" },
+      { id: "giscus-prasinos.css", type: "file", url: "./style/giscus-prasinos.css" },
       { id: "static", type: "folder" }
     ];
 
@@ -254,12 +253,14 @@
       { source: "vault", target: "firehose.md" },
       { source: "vault", target: "jw-to-markdown.md" },
       { source: "vault", target: "photography.html" },
-      { source: "vault", target: "curriculum-vitae.html" },
+      { source: "vault", target: "cv.html" },
       { source: "vault", target: "verbose.md" },
       { source: "index.html", target: "style" },
       { source: "style", target: "style.css" },
-      { source: "style", target: "giscus-dark.css" },
-      { source: "style", target: "giscus-light.css" },
+      { source: "style", target: "theme.js" },
+      { source: "style", target: "giscus-belafonte.css" },
+      { source: "style", target: "giscus-sad-ocean.css" },
+      { source: "style", target: "giscus-prasinos.css" },
       { source: "index.html", target: "static" }
     ];
 
@@ -278,7 +279,7 @@
       .selectAll("line")
       .data(links)
       .join("line")
-      .attr("stroke", "#7E857C")
+      .style("stroke", "var(--graph)")
       .attr("stroke-width", 1);
 
     const node = svg.append("g")
@@ -286,7 +287,7 @@
       .data(nodes)
       .join("circle")
       .attr("r", 6)
-      .attr("fill", "#7E857C")
+      .style("fill", "var(--graph)")
       .style("cursor", "grab")
       .on("click", (event, d) => {
         if (d.dragged) { d.dragged = false; return; }
@@ -315,7 +316,7 @@
       .join("text")
       .text(d => d.id)
       .attr("font-size", "8px")
-      .attr("fill", "#7E857C")
+      .style("fill", "var(--graph)")
       .attr("x", 8)
       .attr("y", 3);
 
@@ -358,19 +359,7 @@
 </script>
 
 <script>
-  const toggle = document.querySelector('.theme-toggle');
-  const html = document.documentElement;
-  toggle.addEventListener('click', () => {
-    const current = html.getAttribute('data-theme') || 'light';
-    const next = current === 'light' ? 'dark' : 'light';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    setGiscusTheme(next);
-  });
-  const saved = localStorage.getItem('theme');
-  if (saved === 'dark') {
-    html.setAttribute('data-theme', saved);
-  }
+  document.addEventListener('themechange', (e) => setGiscusTheme(e.detail));
 
   const shortcutSpan = document.getElementById('search-shortcut');
   shortcutSpan.textContent = 'f';
@@ -386,7 +375,7 @@
   // Every page, not just the ones shown in the vault section.
   const vaultLinks = [
     { href: "./vault/verbose", textContent: "verbose.md" },
-    { href: "https://cv.barrettjflowers.dev", textContent: "curriculum-vitae.html" },
+    { href: "https://cv.barrettjflowers.dev", textContent: "cv.html" },
     { href: "./vault/bibliotheque", textContent: "bibliotheque.md" },
     { href: "./vault/filmography", textContent: "filmography.md" },
     { href: "./vault/firehose", textContent: "firehose.md" },
@@ -499,11 +488,7 @@
   });
 
   function setGiscusTheme(theme) {
-    const map = {
-      dark: 'https://barrettjflowers.dev/style/giscus-dark.css',
-      light: 'https://barrettjflowers.dev/style/giscus-light.css'
-    };
-    const giscusTheme = map[theme] || 'https://barrettjflowers.dev/style/giscus-light.css';
+    const giscusTheme = `https://barrettjflowers.dev/style/giscus-${theme}.css`;
     const iframe = document.querySelector('iframe.giscus-frame');
     if (iframe && iframe.contentWindow) {
       iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme } } }, 'https://giscus.app');

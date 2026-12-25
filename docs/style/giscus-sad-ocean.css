@@ -1,0 +1,128 @@
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.3.0/index.css');
+
+main {
+  --primary-default: 161, 170, 181;
+  --bg-default: 29, 38, 47;
+
+  --color-prettylights-syntax-comment: #a1aab5;
+  --color-prettylights-syntax-constant: #a1aab5;
+  --color-prettylights-syntax-entity: #a1aab5;
+  --color-prettylights-syntax-storage-modifier-import: #a1aab5;
+  --color-prettylights-syntax-entity-tag: #a1aab5;
+  --color-prettylights-syntax-keyword: #a1aab5;
+  --color-prettylights-syntax-string: #a1aab5;
+  --color-prettylights-syntax-variable: #a1aab5;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #a1aab5;
+  --color-prettylights-syntax-invalid-illegal-text: #1d262f;
+  --color-prettylights-syntax-invalid-illegal-bg: #a1aab5;
+  --color-prettylights-syntax-carriage-return-text: #1d262f;
+  --color-prettylights-syntax-carriage-return-bg: #a1aab5;
+  --color-prettylights-syntax-string-regexp: #a1aab5;
+  --color-prettylights-syntax-markup-list: #a1aab5;
+  --color-prettylights-syntax-markup-heading: #a1aab5;
+  --color-prettylights-syntax-markup-italic: #a1aab5;
+  --color-prettylights-syntax-markup-bold: #a1aab5;
+  --color-prettylights-syntax-markup-deleted-text: #1d262f;
+  --color-prettylights-syntax-markup-deleted-bg: #a1aab5;
+  --color-prettylights-syntax-markup-inserted-text: #1d262f;
+  --color-prettylights-syntax-markup-inserted-bg: #a1aab5;
+  --color-prettylights-syntax-markup-changed-text: #1d262f;
+  --color-prettylights-syntax-markup-changed-bg: #a1aab5;
+  --color-prettylights-syntax-markup-ignored-text: #1d262f;
+  --color-prettylights-syntax-markup-ignored-bg: #a1aab5;
+  --color-prettylights-syntax-meta-diff-range: #a1aab5;
+  --color-prettylights-syntax-brackethighlighter-angle: #a1aab5;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #a1aab5;
+  --color-prettylights-syntax-constant-other-reference-link: #a1aab5;
+
+  --color-btn-text: #a1aab5;
+  --color-btn-bg: rgba(var(--bg-default), 1);
+  --color-btn-border: rgba(var(--bg-default), 1);
+  --color-btn-shadow: 0 1px 0 rgba(var(--bg-default), 1);
+  --color-btn-inset-shadow: inset 0 1px 0 rgba(var(--bg-default), 1);
+  --color-btn-hover-bg: #27323f;
+  --color-btn-hover-border: #27323f;
+  --color-btn-active-bg: #27323f;
+  --color-btn-active-border: rgba(var(--primary-default), 1);
+  --color-btn-selected-bg: #27323f;
+
+  --color-btn-primary-text: #1d262f;
+  --color-btn-primary-bg: rgba(var(--primary-default), 1);
+  --color-btn-primary-border: rgba(var(--primary-default), 0.5);
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: rgba(var(--primary-default), 0.85);
+  --color-btn-primary-hover-border: rgba(var(--primary-default), 0.75);
+  --color-btn-primary-selected-bg: rgba(var(--primary-default), 0.9);
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: rgba(var(--bg-default), 0.8);
+  --color-btn-primary-disabled-bg: rgba(var(--primary-default), 0.5);
+  --color-btn-primary-disabled-border: rgba(var(--primary-default), 0.5);
+
+  --color-action-list-item-default-hover-bg: #27323f;
+  --color-segmented-control-bg: #27323f;
+  --color-segmented-control-button-bg: #1d262f;
+  --color-segmented-control-button-selected-border: rgba(var(--bg-default), 0.85);
+
+  --color-fg-default: #a1aab5;
+  --color-fg-muted: rgba(var(--primary-default), 0.7);
+  --color-fg-subtle: rgba(var(--primary-default), 0.5);
+
+  --color-canvas-default: #1d262f;
+  --color-canvas-overlay: #1d262f;
+  --color-canvas-inset: rgba(var(--bg-default), 0.85);
+  --color-canvas-subtle: #1d262f;
+
+  --color-border-default: #a1aab5;
+  --color-border-muted: rgba(var(--primary-default), 0.2);
+  --color-neutral-muted: rgba(var(--primary-default), 0.15);
+
+  --color-accent-fg: #a1aab5;
+  --color-accent-emphasis: rgba(var(--primary-default), 0.95);
+  --color-accent-muted: rgba(var(--primary-default), 0.4);
+  --color-accent-subtle: #27323f;
+
+  --color-success-fg: #a1aab5;
+  --color-attention-fg: #a1aab5;
+  --color-attention-muted: rgba(var(--primary-default), 0.4);
+  --color-attention-subtle: #27323f;
+  --color-danger-fg: #a1aab5;
+  --color-danger-muted: rgba(var(--primary-default), 0.4);
+  --color-danger-subtle: #27323f;
+
+  --color-primer-shadow-inset: 0 1px 0 rgba(var(--bg-default), 1), inset 0 1px 0 rgba(var(--bg-default), 1);
+  --color-scale-gray-7: #27323f;
+  --color-scale-blue-8: #27323f;
+  --color-text-link: #a1aab5;
+
+  --color-social-reaction-bg-hover: var(--color-scale-gray-7);
+  --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-8);
+
+  font-family: Iosevka, Menlo, monospace;
+}
+
+main .pagination-loader-container {
+  background-image: url(https://github.com/images/modules/pulls/progressive-disclosure-line-dark.svg);
+}
+
+main .gsc-loading-image {
+  background-image: url(https://github.githubassets.com/images/mona-loading-dark.gif);
+}
+
+main *,
+main *::before,
+main *::after {
+  border-radius: 0 !important;
+}
+
+main textarea::placeholder,
+main input::placeholder,
+#__next .placeholder-gray-500::placeholder {
+  color: var(--color-fg-subtle) !important;
+}
+
+/* newest comments first */
+.gsc-timeline {
+  display: flex;
+  flex-direction: column-reverse;
+}

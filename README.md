@@ -18,22 +18,23 @@ site/
 │   │   ├── resume.html            #    Redirect to cv.barrettjflowers.dev
 │   │   └── verbose.md             #    personal info, favorites, socials, projects
 │   ├── static/                    # Static assets
-│   │   ├── bg.jpg                 #    dark-theme background
-│   │   ├── bg.old                 #    previous background image
-│   │   ├── giscus-dark.css        #    Giscus comment widget — dark theme
-│   │   ├── giscus-light.css       #    Giscus comment widget — light theme
+│   │   ├── bg.jpg                 #    prasinos theme background
 │   │   ├── hesperocyparis-macrocarpa.jpg   # Monterey cypress photo (botanicum)
 │   │   └── sequoioideae.jpg       #     Coastal redwood photo (botanicum)
 │   ├── style/
-│   │   └── style.css              # Global stylesheet — dark/light/accessible themes
+│   │   ├── giscus-belafonte.css   #    Giscus comment widget — belafonte theme
+│   │   ├── giscus-prasinos.css    #    Giscus comment widget — prasinos theme
+│   │   ├── giscus-sad-ocean.css   #    Giscus comment widget — sad ocean theme
+│   │   ├── style.css              #    Global stylesheet — theme colors as CSS variables
+│   │   └── theme.js               #    Theme list and picker menu
 │   ├── CNAME                      # Custom domain — barrettjflowers.dev
-│   └── index.html                 # Homepage — bio, graph viz, search, theme toggle, comments
+│   └── index.html                 # Homepage — bio, graph viz, search, theme picker, comments
 └── README.md                      # This file
 ```
 
 ## features
 
-- **Themes** — dark (default, forest-green bg), light, and accessible high-contrast; persisted in localStorage
+- **Themes** — belafonte (default, warm paper), sad ocean (slate blue), and prasinos (forest green); chosen from the palette icon in the header, persisted in localStorage
 - **Graph** — D3.js force-directed graph visualizing site file structure (clickable nodes)
 - **Search** — autocomplete dropdown over vault links; `f` to focus
 - **Comments** — Giscus widget (GitHub Discussions) on the homepage
